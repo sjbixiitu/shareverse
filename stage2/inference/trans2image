@@ -1,0 +1,8 @@
+# 1. 确保目标目录存在
+mkdir -p /mnt/jfs-test/CogVideo-main_pin2_trained/inference/images/
+
+# 2. 正确拆分视频为PNG（使用视频原始帧率8 fps）
+ffmpeg -i /mnt/jfs-test/CogVideo-main_pin2_trained/inference/output_video_1.mp4 \
+       -vf "fps=8" \
+       -q:v 1 \
+       /mnt/jfs-test/CogVideo-main_pin2_trained/inference/images/frame_%06d.png
